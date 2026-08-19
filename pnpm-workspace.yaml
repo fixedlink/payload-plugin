@@ -2,9 +2,3 @@
 allowBuilds:
   '@swc/core': true
   esbuild: true
-
-# Local development only, and not read by anybody installing this package.
-# @fixedlink/api-client is published to npm; this points the plugin at the copy
-# in the app repo so both can change in one commit.
-overrides:
-  '@fixedlink/api-client': link:../fixedlink/packages/api-client

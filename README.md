@@ -110,8 +110,14 @@ pnpm typecheck
 pnpm build
 ```
 
-`pnpm-workspace.yaml` points `@fixedlink/api-client` at a sibling checkout of
-the app repo so both can change together. Delete that override to build against
-the published client.
+To work against an unpublished `@fixedlink/api-client`, add an override to
+`pnpm-workspace.yaml` pointing at your checkout of it:
+
+```yaml
+overrides:
+  '@fixedlink/api-client': link:../fixedlink/packages/api-client
+```
+
+Leave that out of any commit. CI installs from the registry.
 
 MIT.
