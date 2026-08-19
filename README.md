@@ -110,14 +110,28 @@ pnpm typecheck
 pnpm build
 ```
 
-To work against an unpublished `@fixedlink/api-client`, add an override to
-`pnpm-workspace.yaml` pointing at your checkout of it:
+`main` and `exports` point at `dist`, so build before anything consumes the
+package. `pnpm build` is fast and `pnpm test` does not need it.
+
+Until `@fixedlink/api-client` is on npm, add an override to
+`pnpm-workspace.yaml` pointing at a build of it:
+
+```bash
+cd ../fixedlink/packages/api-client && pnpm build && pnpm pack \
+  --pack-destination ../../../fixedlink-payload/.pkg
+cd ../../../fixedlink-payload
+mkdir -p .pkg/api-client && tar -xzf .pkg/fixedlink-api-client-0.1.0.tgz \
+  -C .pkg/api-client --strip-components=1
+```
 
 ```yaml
 overrides:
-  '@fixedlink/api-client': link:../fixedlink/packages/api-client
+  '@fixedlink/api-client': link:./.pkg/api-client
 ```
 
 Leave that out of any commit. CI installs from the registry.
+
+There is a Payload app to try it in at `../fixedlink-payload-dev`, which is not
+in any repo.
 
 MIT.

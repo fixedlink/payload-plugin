@@ -4,6 +4,5 @@ dist
 .env
 .env.*
 !.env.example
-dev/.next
-dev/media
 pnpm-lock.yaml
+.pkg

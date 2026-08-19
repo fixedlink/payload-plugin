@@ -20,12 +20,24 @@
   ],
   "type": "module",
   "sideEffects": false,
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./client": "./src/exports/client.ts",
-    "./types": "./src/exports/types.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/exports/client.d.ts",
+      "import": "./dist/exports/client.js",
+      "default": "./dist/exports/client.js"
+    },
+    "./types": {
+      "types": "./dist/exports/types.d.ts",
+      "import": "./dist/exports/types.js",
+      "default": "./dist/exports/types.js"
+    }
   },
   "files": [
     "dist"
@@ -58,25 +70,6 @@
     "vitest": "^3.2.7"
   },
   "publishConfig": {
-    "access": "public",
-    "main": "./dist/index.js",
-    "types": "./dist/index.d.ts",
-    "exports": {
-      ".": {
-        "types": "./dist/index.d.ts",
-        "import": "./dist/index.js",
-        "default": "./dist/index.js"
-      },
-      "./client": {
-        "types": "./dist/exports/client.d.ts",
-        "import": "./dist/exports/client.js",
-        "default": "./dist/exports/client.js"
-      },
-      "./types": {
-        "types": "./dist/exports/types.d.ts",
-        "import": "./dist/exports/types.js",
-        "default": "./dist/exports/types.js"
-      }
-    }
+    "access": "public"
   }
 }
